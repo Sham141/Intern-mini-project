@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The guitar portfolio of Sham Jayaprakash. Explore live performances, guitar tones, gear, and booking details.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sham Jayaprakash | Guitar Portfolio">
+  <meta property="og:description" content="Live performances, guitar tones, and the stage setup.">
+  <!-- When you publish, add og:image with the full public URL of your preview photo. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213D'/%3E%3Cpath d='M6 19h5l3-10 4 14 3-9h5' fill='none' stroke='%23FF6B5B' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Sham Jayaprakash | Guitar Portfolio</title>
+  <style>
+    /* Theme and base styles */
+    :root {
+      --navy: #14213D;
+      --cream: #F4EDE0;
+      --coral: #FF6B5B;
+      --page: var(--cream);
+      --surface: #fff9f0;
+      --ink: var(--navy);
+      --muted: #4d5870;
+      --line: #c4b9a8;
+      --control-line: #887b6b;
+      --header-height: 7rem;
+      --display-font: Georgia, 'Times New Roman', serif;
+      --label-font: 'Courier New', monospace;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --page: var(--navy);
+      --surface: #1e2d4d;
+      --ink: var(--cream);
+      --muted: #ded5c8;
+      --line: #77849b;
+      --control-line: #8794ac;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none; }
+    html { scroll-padding-top: calc(var(--header-height) + 1rem); }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 1rem / 1.6 system-ui, sans-serif;
+    }
+
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--display-font); font-weight: normal; line-height: 1.05; }
+    h1 { font-size: clamp(2.8rem, 8vw, 7.3rem); letter-spacing: -0.065em; }
+    h2 { font-size: clamp(2.35rem, 5.4vw, 4.5rem); letter-spacing: -0.055em; }
+    h3 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -0.035em; }
+    p { max-width: 65ch; }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .on-navy :focus-visible { outline-color: var(--coral); }
+    button, input, select, textarea { font: inherit; }
+
+    .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    .on-navy { background: var(--navy); color: var(--cream); }
+    .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+    .section--ruled { border-top: 1px solid var(--line); }
+    .section-heading { margin-block-end: clamp(1.5rem, 4vw, 2.8rem); }
+    .section-heading p { margin-top: 0.65rem; color: var(--muted); }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      background: var(--cream);
+      color: var(--navy);
+      transform: translateY(-200%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .button {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid transparent;
+      border-radius: 0.25rem;
+      background: var(--coral);
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .button:hover { background: #ff9385; transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+    .button--outline { border-color: currentColor; background: transparent; color: inherit; }
+    .button--outline:hover,
+    .button[aria-pressed="true"] { background: var(--coral); color: var(--navy); border-color: var(--coral); }
+
+    /* Flexbox navigation and a mobile-first Grid hero */
+    .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #67748d; }
+    .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.7rem; padding-block: 0.6rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; text-decoration: none; }
+    .wordmark svg { color: var(--coral); }
+    .theme-button { min-height: 2.35rem; padding: 0.2rem 0.55rem; font-size: 0.875rem; }
+    .site-nav { order: 1; flex-basis: 100%; }
+
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.85rem;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-nav a { display: inline-block; padding-block: 0.3rem; font-size: 0.94rem; text-decoration: none; }
+    .site-nav a:hover { color: var(--coral); text-decoration: underline; }
+    .hero { border-bottom: 4px solid var(--coral); }
+
+    .hero__layout {
+      display: grid;
+      grid-template-areas: "intro" "photo";
+      gap: clamp(1.9rem, 5vw, 4.5rem);
+      align-items: center;
+      padding-block: clamp(2.8rem, 8vw, 7rem);
+    }
+
+    .hero__intro { grid-area: intro; }
+    .hero__role { display: block; margin-bottom: 0.8rem; font: 700 0.875rem / 1.4 var(--label-font); }
+    .hero__surname { display: block; color: var(--coral); font-style: italic; }
+    .hero__intro p { margin-top: 1.2rem; color: #e8ded0; font-size: clamp(1rem, 1.8vw, 1.18rem); }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
+
+    .photo-frame {
+      grid-area: photo;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid #78849a;
+      border-radius: 0.25rem;
+      background: #1e2d4d;
+    }
+
+    .photo-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(circle at 63% 45%, transparent 0 17px, #e1d9cc36 18px 19px, transparent 20px 30px);
+      mask-image: linear-gradient(135deg, transparent, #000);
+    }
+
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      top: 20%;
+      left: 10%;
+      z-index: -1;
+      width: 45%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--coral);
+      animation: appear 500ms ease-out both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .photo-frame picture { position: absolute; inset: 0; }
+    .photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .photo-frame .media-note { position: absolute; bottom: 0.8rem; left: 0.8rem; }
+    .media-note {
+      padding: 0.3em 0.55em;
+      border-radius: 0.2rem;
+      background: var(--navy);
+      color: var(--cream);
+      font: 0.875rem / 1.4 var(--label-font);
+    }
+
+    /* Responsive performance cards */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+      gap: clamp(0.85rem, 2.5vw, 1.6rem);
+    }
+
+    .card {
+      container-type: inline-size;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      background: var(--surface);
+    }
+
+    .card__body { padding: 1rem; }
+    .card__body p { margin-top: 0.5rem; color: var(--muted); }
+    .card__body details { margin-top: 0.8rem; }
+    .card__body:has(details[open]) { background: color-mix(in srgb, var(--surface) 93%, var(--coral)); }
+
+    @container (min-width: 22rem) {
+      .card__body { padding: 1.4rem; }
+    }
+
+    .card__media {
+      display: grid;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      background: var(--navy);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card__media:has(.media-note:not([hidden])) {
+      background: repeating-linear-gradient(125deg, #243655 0 1px, var(--navy) 1px 17px);
+    }
+
+    .card__media video { width: 100%; max-height: 100%; }
+    .card__media audio { width: calc(100% - 2rem); }
+    .card__media iframe { width: 100%; height: 100%; border: 0; }
+    summary { cursor: pointer; font-weight: 650; }
+
+    /* Gear, show table, and booking form */
+    .info-grid, .contact-layout { display: grid; gap: clamp(1.7rem, 5vw, 4rem); }
+    .gear-list { margin: 1rem 0; padding: 0; list-style: none; }
+    .gear-list li { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+    .gear-list li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.65rem; border-radius: 50%; background: var(--coral); }
+
+    .table-scroll { margin-top: 1rem; overflow-x: auto; }
+    table { width: 100%; min-width: 17rem; border-collapse: collapse; }
+    caption, th, td { padding: 0.55rem 0.65rem; text-align: left; }
+    caption { padding-left: 0; color: var(--muted); }
+    thead { background: var(--navy); color: var(--cream); }
+    tbody :is(th, td) { border-bottom: 1px solid var(--line); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+
+    .contact-layout { align-items: start; }
+    .contact-layout .section-heading { margin: 0; }
+    .contact-layout .section-heading .button { margin-top: 1rem; }
+
+    .contact-form {
+      display: grid;
+      gap: 0.95rem;
+      padding: clamp(1rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      background: var(--surface);
+    }
+
+    .form-pair { display: grid; gap: 0.95rem; }
+    .field { display: grid; gap: 0.3rem; min-width: 0; }
+    .field label, legend { font-weight: 650; }
+
+    .field :where(input, select, textarea) {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding: 0.6rem;
+      border: 1px solid var(--control-line);
+      border-radius: 0.2rem;
+      background: var(--page);
+      color: var(--ink);
+    }
+
+    .field select {
+      appearance: none;
+      padding-inline-end: 2rem;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+      background-position: right 1rem center, right 0.7rem center;
+      background-size: 0.3rem 0.3rem;
+      background-repeat: no-repeat;
+    }
+
+    textarea { resize: vertical; }
+    textarea::placeholder { color: var(--muted); }
+    fieldset { min-width: 0; margin: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--line); }
+    .reply-options, .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+    .reply-options input { accent-color: var(--coral); }
+    .form-note, #form-status { color: var(--muted); font-size: 0.875rem; }
+    .form-actions .button:disabled { cursor: default; opacity: 0.65; }
+
+    dialog {
+      width: min(30rem, calc(100% - 2rem));
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1rem 4rem #0004;
+    }
+
+    dialog::backdrop { background: #14213dbb; }
+    dialog h2 { font-size: 2rem; }
+    dialog p { margin-block: 0.8rem 1rem; }
+    footer { padding-block: 1.2rem; }
+    .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.65rem; }
+
+    @media (min-width: 38rem) {
+      .form-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 48rem) {
+      .wrap { width: min(72rem, calc(100% - 4rem)); }
+      .site-nav { order: 0; flex-basis: auto; }
+      .site-nav ul { margin: 0; }
+      .hero__layout { grid-template-areas: "intro photo"; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+      .info-grid, .contact-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-frame::after { animation: none; }
+      .button { transition: none; }
+      .button:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header on-navy">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#top">
+        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+          <path d="M1 14h5l3-9 4 14 4-17 4 13 2-5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Shamsundar Jayaprakash
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#performances">Performances</a></li>
+          <li><a href="#gear">Gear</a></li>
+          <li><a href="#shows">Shows</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="button button--outline theme-button" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero on-navy" id="top" aria-labelledby="page-title">
+      <div class="wrap hero__layout">
+        <div class="hero__intro">
+          <span class="hero__role">Electric guitarist</span>
+          <h1 id="page-title">Shamsundar <span class="hero__surname">Jayaprakash</span></h1>
+          <p>I play electric guitar in my college band in Chennai. I’m into rock, funk, and city pop.</p>
+          <div class="hero__actions">
+            <a class="button" href="#performances">Explore performances</a>
+            <a class="button button--outline" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <figure class="photo-frame" data-media>
+          <!-- Put performance-photo.jpg beside index.html. Update its alt and dimensions.
+               Optional WebP sizes: uncomment the source once you supply both files. -->
+          <picture hidden>
+            <!-- <source type="image/webp" srcset="photo-480.webp 480w, photo-960.webp 960w"
+                      sizes="(min-width: 48rem) 44vw, 100vw"> -->
+            <img src="performance-photo.jpeg" alt="Sham playing electric guitar on stage" width="1200" height="900">
+          </picture>
+          <span class="media-note">Performance photo</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="performances" aria-labelledby="performances-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="performances-title">Performances</h2>
+          <p>Live guitar, tone demos, and songs I’ve been working on.</p>
+        </div>
+        <div class="gallery">
+          <article class="card">
+            <div class="card__media" data-media>
+              <video controls preload="metadata" aria-label="College band live recording" hidden>
+                <source src="perf vid.mp4" type="video/mp4">
+                <!-- <track kind="captions" src="college-fest-en.vtt" srclang="en" label="English"> -->
+                Your browser does not support embedded video.
+              </video>
+              <span class="media-note">Video coming soon</span>
+            </div>
+            <div class="card__body">
+              <h3>Live performance video</h3>
+              <p>Electric guitar on competition.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media" data-media>
+              <!-- Put guitar-demo.mp3 beside index.html. -->
+              <audio controls preload="metadata" aria-label="Guitar tone demo" hidden>
+                <source src="guitar-demo.mp3" type="audio/mpeg">
+                Your browser does not support embedded audio.
+              </audio>
+              <span class="media-note">Audio coming soon</span>
+            </div>
+            <div class="card__body">
+              <h3>Guitar tones</h3>
+              <p>Clean, rhythm, and lead tones from my NUX MG-30.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <!-- Optional: replace srcdoc with src="YOUR_EMBED_URL" and update the title. -->
+              <iframe title="Guitar repertoire preview" loading="lazy"
+                srcdoc="<!doctype html><html lang='en'><meta charset='utf-8'><title>Guitar repertoire</title><style>body{background:#14213D;color:#F4EDE0;margin:0;padding:1rem;font:1rem/1.7 system-ui,sans-serif}h1{margin:0;color:#FF6B5B;font:normal 1.45rem Georgia,serif}ol{margin-block:.45rem 0;padding-left:1.35rem}</style><h1>Repertoire</h1><ol><li>That Band</li><li>Duvet</li><li>Aerodynamic</li></ol>">
+              </iframe>
+            </div>
+            <div class="card__body">
+              <h3>Repertoire</h3>
+              <p>Pieces I’ve played with the band or worked on solo.</p>
+              <details>
+                <summary>Song credits</summary>
+                <p><cite>That Band</cite> by Kessoku Band, <cite>Duvet</cite> by Bôa, and <cite>Aerodynamic</cite> by Daft Punk.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section section--ruled">
+      <div class="wrap info-grid">
+        <section id="gear" aria-labelledby="gear-title">
+          <h2 id="gear-title">Gear</h2>
+          <ul class="gear-list">
+            <li>Yamaha Pacifica electric guitar</li>
+            <li>NUX MG-30 guitar processor</li>
+            <li>Tangzu Wan’er SG in-ear monitors</li>
+          </ul>
+          <details>
+            <summary>How do I switch tones live?</summary>
+            <p>I use the MG-30 to switch between clean, rhythm, and lead presets.</p>
+          </details>
+        </section>
+
+        <section id="shows" aria-labelledby="shows-title">
+          <h2 id="shows-title">Selected shows</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable show table">
+            <table>
+              <caption>Past performances</caption>
+              <thead>
+                <tr><th scope="col">Event</th><th scope="col">Date</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">College Culturals</th><td><time datetime="2026-03">March 2026</time></td></tr>
+                <tr><th scope="row">Calibrations</th><td><time datetime="2026-01">January 2026</time></td></tr>
+                <tr><th scope="row">BIS Live performace</th><td><time datetime="2025-09">September 2025</time></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section section--ruled" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div class="section-heading">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>For gig enquiries and collaborations.</p>
+          <button type="button" id="open-booking" class="button button--outline">Booking details</button>
+        </div>
+
+        <form class="contact-form" id="contact-form" method="post" aria-describedby="form-note">
+          <p class="form-note" id="form-note">Demo form. Your details stay on this page.</p>
+          <div class="form-pair">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-pair">
+            <div class="field">
+              <label for="contact-topic">Reason for contacting</label>
+              <select id="contact-topic" name="topic" required>
+                <option value="">Choose a reason</option>
+                <option value="gig">Gig enquiry</option>
+                <option value="collaboration">Collaboration</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="event-date">Event date (optional)</label>
+              <input id="event-date" name="event_date" type="date">
+            </div>
+          </div>
+          <fieldset>
+            <legend>Preferred reply</legend>
+            <div class="reply-options">
+              <label><input type="radio" name="reply_method" value="email" checked> Email</label>
+              <label><input type="radio" name="reply_method" value="social"> Social media</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <span class="form-note" id="message-note">At least 10 characters. Include your handle if you prefer a social media reply.</span>
+            <textarea id="contact-message" name="message" rows="4" minlength="10" required
+              aria-describedby="message-note" placeholder="Tell me about your event or project"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="button" id="send-enquiry" disabled>Send test enquiry</button>
+            <p id="form-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="on-navy">
+    <div class="wrap footer__row">
+      <p>Sham Jayaprakash</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title">
+    <h2 id="booking-title">Booking details</h2>
+    <p>Include your event date, venue, expected set length, and the type of performance you have in mind.</p>
+    <form method="dialog">
+      <button type="submit" class="button" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <script>
+    // Keep anchor destinations clear of the sticky navigation.
+    const root = document.documentElement;
+    const header = document.querySelector('.site-header');
+    const updateHeaderHeight = () => {
+      root.style.setProperty('--header-height', header.offsetHeight + 'px');
+    };
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+
+    const themeToggle = document.querySelector('#theme-toggle');
+    const themeKey = 'sham-guitar-portfolio-theme';
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    }
+
+    try {
+      applyTheme(localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light');
+    } catch {
+      applyTheme('light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try {
+        localStorage.setItem(themeKey, theme);
+      } catch {
+        // Switching themes still works if local storage is unavailable.
+      }
+    });
+
+    const bookingDialog = document.querySelector('#booking-dialog');
+    document.querySelector('#open-booking').addEventListener('click', () => {
+      bookingDialog.showModal();
+    });
+
+    const contactForm = document.querySelector('#contact-form');
+    const formStatus = document.querySelector('#form-status');
+    contactForm.addEventListener('input', () => {
+      formStatus.textContent = '';
+    });
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      formStatus.textContent = 'Demo enquiry accepted.';
+    });
+    document.querySelector('#send-enquiry').disabled = false;
+
+    // Show media only after the browser confirms that the local file loads.
+    for (const slot of document.querySelectorAll('[data-media]')) {
+      const asset = slot.querySelector('img, video, audio');
+      const frame = slot.querySelector('picture, video, audio');
+      const note = slot.querySelector('.media-note');
+      const isImage = asset instanceof HTMLImageElement;
+
+      const showMedia = () => {
+        frame.hidden = false;
+        note.hidden = true;
+      };
+
+      asset.addEventListener(isImage ? 'load' : 'loadedmetadata', showMedia);
+      if (isImage ? asset.complete && asset.naturalWidth > 0 : asset.readyState >= 1) {
+        showMedia();
+      }
+    }
+  </script>
+</body>
+</html>
